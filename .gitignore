@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/pdfjs/
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.DS_Store
