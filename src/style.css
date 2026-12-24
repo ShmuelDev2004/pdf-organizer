@@ -240,11 +240,11 @@ svg {
   -webkit-touch-callout: none;
 }
 .sheet {
+  position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.35;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  aspect-ratio: 1 / 1.42;
+  display: grid;
+  place-items: end center;
 }
 .sheet:empty::before {
   content: '';
@@ -255,6 +255,9 @@ svg {
   opacity: 0.6;
 }
 .sheet img {
+  /* מחוץ לזרימה, כדי שדף צר וגבוה יוקטן למשבצת במקום למתוח אותה */
+  position: absolute;
+  bottom: 0;
   max-width: 100%;
   max-height: 100%;
   border-radius: 3px;
@@ -263,7 +266,7 @@ svg {
   pointer-events: none;
 }
 .sheet-error {
-  align-self: center;
+  place-self: center;
   color: var(--muted);
   font-size: 0.85rem;
 }
