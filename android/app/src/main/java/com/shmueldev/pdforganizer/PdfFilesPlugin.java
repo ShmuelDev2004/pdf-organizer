@@ -5,6 +5,7 @@ import android.content.ContentResolver;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Environment;
 import android.provider.OpenableColumns;
 import androidx.activity.result.ActivityResult;
 import androidx.core.content.IntentCompat;
@@ -149,6 +150,15 @@ public class PdfFilesPlugin extends Plugin {
                 call.reject("Saving failed", e instanceof IOException ? (IOException) e : new IOException(e));
             }
         });
+    }
+
+    /** מוחק את הצילומים הזמניים. Capacitor שומר אותם בתיקיית התמונות הפרטית של האפליקציה ולא מוחק אותם. */
+    @PluginMethod
+    public void clearCaptures(PluginCall call) {
+        File dir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File[] photos = dir == null ? null : dir.listFiles();
+        if (photos != null) for (File photo : photos) photo.delete();
+        call.resolve();
     }
 
     private static void copy(InputStream in, OutputStream out) throws IOException {

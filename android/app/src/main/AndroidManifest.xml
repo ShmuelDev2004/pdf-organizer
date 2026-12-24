@@ -52,6 +52,13 @@
         </provider>
     </application>
 
+    <!-- הסורק פותח את אפליקציית המצלמה של הטלפון, ולכן לא נחוצה הרשאת מצלמה -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <!-- האפליקציה עובדת כולה במכשיר. בלי הרשאת אינטרנט המערכת עצמה מונעת שליחה של קבצים. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 </manifest>

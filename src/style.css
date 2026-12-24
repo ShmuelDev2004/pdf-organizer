@@ -96,6 +96,15 @@ svg {
   min-height: 44px;
 }
 
+.secondary {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0 1.1rem;
+  min-height: 44px;
+}
+
 /* מסך הפתיחה */
 .welcome {
   height: 100%;
@@ -125,7 +134,10 @@ svg {
   font-size: 1.15rem;
   min-height: 56px;
   padding: 0 2.25rem;
-  margin: 1rem 0 0.5rem;
+  width: min(100%, 17rem);
+}
+.welcome p + .big {
+  margin-top: 0.75rem;
 }
 .stack {
   position: relative;
@@ -419,6 +431,98 @@ svg {
 .swatch[aria-pressed='true']::before {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* סורק */
+.scan-area {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+.scan-frame {
+  position: absolute;
+}
+.scan-frame canvas,
+.scan-frame svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scan-frame svg {
+  overflow: visible;
+  stroke: none;
+}
+.scan-frame polygon {
+  fill: rgb(92 199 180 / 0.18);
+  stroke: #0b6b5d;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.corner {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.corner::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #0b6b5d;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.5);
+}
+.loupe {
+  position: absolute;
+  top: 10px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow);
+  background: #000;
+}
+.scan-result {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+}
+.scan-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px calc(var(--right) + 12px) calc(var(--bottom) + 12px) calc(var(--left) + 12px);
+}
+.scan-actions button {
+  flex: 1;
+  min-height: 52px;
+}
+.segments {
+  display: flex;
+  margin: 10px 12px 0;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--ground);
+}
+.segments button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.segments [aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 /* חלונות והודעות */

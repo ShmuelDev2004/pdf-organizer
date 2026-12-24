@@ -65,8 +65,11 @@ async function addSource(bytes: Uint8Array, name: string): Promise<PageItem[]> {
   }));
 }
 
-/** דרך קנבס, כי תמונות ממצלמת הטלפון שומרות את הסיבוב בנפרד ו-PDF מתעלם ממנו. */
-async function imageToPdf(file: File) {
+/**
+ * מפענח תמונה לקנבס, עד 3000 פיקסלים בצלע הארוכה.
+ * חייבים לעבור בקנבס, כי תמונות ממצלמת הטלפון שומרות את הסיבוב בנפרד ו-PDF מתעלם ממנו.
+ */
+export async function decodeImage(file: File) {
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -82,15 +85,22 @@ async function imageToPdf(file: File) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.9));
-  if (!blob) throw new UserError(`אי אפשר לקרוא את התמונה "${file.name}".`);
+  return canvas;
+}
 
+const imageToPdf = async (file: File) => canvasToPdf(await decodeImage(file));
+
+async function canvasToPdf(canvas: HTMLCanvasElement) {
+  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.88));
+  if (!blob) throw new UserError('אין מספיק זיכרון פנוי לתמונה הזו.');
   const pdf = await PDFDocument.create();
   const image = await pdf.embedJpg(await blob.arrayBuffer());
   const { width, height } = image.scale(A4.height / Math.max(image.width, image.height));
   pdf.addPage([width, height]).drawImage(image, { x: 0, y: 0, width, height });
   return pdf.save();
 }
+
+export const importCanvas = async (canvas: HTMLCanvasElement) => addSource(await canvasToPdf(canvas), 'סריקה');
 
 /** דף ריק במידות של דף קיים, או A4. */
 export async function blankPage(like?: PageItem) {

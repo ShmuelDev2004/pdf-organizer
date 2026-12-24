@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- רק התיקייה שבה נוצר הקובץ לשיתוף חשופה לאפליקציות אחרות -->
+<!-- רק שתי תיקיות חשופות, ורק לאפליקציה שקיבלה מאיתנו קובץ מסוים -->
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <cache-path name="export" path="export/" />
+    <!-- לכאן המצלמה כותבת את הצילום של הסורק -->
+    <external-files-path name="captures" path="Pictures/" />
 </paths>

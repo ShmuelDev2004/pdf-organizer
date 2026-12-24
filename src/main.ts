@@ -1,15 +1,16 @@
 import '@fontsource-variable/assistant';
 import { App } from '@capacitor/app';
 import './style.css';
-import { fileName, isNative, onOpenedFiles, saveFile, shareFile } from './files';
+import { clearCaptures, fileName, isNative, onOpenedFiles, saveFile, shareFile } from './files';
 import { buildPdf } from './pdf/export';
 import { rasterizeText } from './pdf/marks';
-import { UserError, blankPage, getDoc, importFile, releaseAll } from './pdf/sources';
+import { UserError, blankPage, decodeImage, getDoc, importCanvas, importFile, releaseAll } from './pdf/sources';
 import { Store, duplicate, remove, rotate, shift } from './store';
 import type { PageItem } from './types';
 import { busy, h, iconButton, openDialog, toast, toolButton } from './ui/dom';
 import { openEditor, type Editor } from './ui/editor';
 import { createGrid } from './ui/organizer';
+import { openScanner, type Scanner } from './ui/scanner';
 
 const store = new Store();
 let docName = 'מסמך';
@@ -49,6 +50,53 @@ async function addFiles(files: File[]) {
     store.commit([...store.pages, ...added]);
   }
   if (problems.length) toast(problems.join('\n'));
+}
+
+// --- סריקה ---
+let scanner: Scanner | null = null;
+const camera = h('input', {
+  type: 'file',
+  accept: 'image/*',
+  capture: 'environment',
+  hidden: true,
+  onchange: () => {
+    const file = camera.files?.[0];
+    camera.value = '';
+    if (file) void scan(file);
+  },
+});
+
+async function scan(file: File) {
+  try {
+    scanner = await busy('מזהה את הדף…', async () => {
+      const photo = await decodeImage(file);
+      await clearCaptures();
+      scanner?.close(); // "צילום מחדש": הצילום הקודם נשאר על המסך עד שיש חדש
+      return openScanner(photo, {
+        // הבחירה של "דף נוסף" פותחת את המצלמה מיד, כי הדפדפן מתיר זאת רק בתוך הלחיצה עצמה
+        onDone: (page, another) => {
+          if (another) camera.click();
+          void addScan(page);
+        },
+        onRetake: () => camera.click(),
+        onClose: () => (scanner = null),
+      });
+    });
+  } catch (e) {
+    if (!(e instanceof UserError)) console.error(e);
+    toast(e instanceof UserError ? e.message : 'לא הצלחתי לעבד את הצילום. נסו לצלם שוב.');
+  }
+}
+
+async function addScan(page: HTMLCanvasElement) {
+  try {
+    const added = await importCanvas(page);
+    if (!store.pages.length) docName = `סריקה ${new Date().toLocaleDateString('he-IL').replaceAll('.', '-')}`;
+    store.commit([...store.pages, ...added]);
+  } catch (e) {
+    console.error(e);
+    toast('הוספת הדף הסרוק לא הצליחה.');
+  }
 }
 
 async function addBlank() {
@@ -185,6 +233,7 @@ const normalTools = h(
   'footer',
   { class: 'tools' },
   toolButton('add', 'הוספת קבצים', pick),
+  toolButton('scan', 'סריקה', () => camera.click()),
   toolButton('blank', 'דף ריק', () => void addBlank()),
   toolButton('all', 'בחירת הכול', () => store.select(store.pages.map((p) => p.id))),
 );
@@ -198,12 +247,13 @@ const welcome = h(
   { class: 'welcome' },
   h('div', { class: 'stack', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
   h('h1', {}, 'מסדר PDF'),
-  h('p', {}, 'סידור, מיזוג ועריכה של קובצי PDF ותמונות.'),
+  h('p', {}, 'סריקה, סידור ועריכה של קובצי PDF.'),
   h('button', { type: 'button', class: 'primary big', onclick: pick }, 'בחירת קבצים'),
+  h('button', { type: 'button', class: 'secondary big', onclick: () => camera.click() }, 'סריקת מסמך'),
   h('p', { class: 'private' }, 'הקבצים נשארים בטלפון ולא נשלחים לשום מקום.'),
 );
 
-document.getElementById('app')!.append(picker, welcome, workspace);
+document.getElementById('app')!.append(picker, camera, welcome, workspace);
 
 let lastPages = store.pages;
 function refresh() {
@@ -231,11 +281,13 @@ if (isNative) {
   void App.addListener('backButton', () => {
     const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
     if (dialog) dialog.close('');
+    else if (scanner) scanner.back();
     else if (editor) editor.close();
     else if (store.selected.size) store.select([]);
     else if (store.pages.length) void closeDocument();
     else void App.exitApp();
   });
+  void clearCaptures(); // אם האפליקציה נסגרה באמצע סריקה
   void onOpenedFiles((files) => {
     editor?.close();
     void addFiles(files);

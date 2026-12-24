@@ -15,6 +15,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
 
 const ICONS = {
   add: 'M12 5v14M5 12h14',
+  scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
   blank: 'M6 3h8l4 4v14H6zM14 3v4h4',
   all: 'M4 4h16v16H4zM8 12l3 3 5-6',
   edit: 'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',

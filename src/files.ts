@@ -12,6 +12,7 @@ interface OpenedFile {
 interface PdfFilesPlugin {
   saveAs(options: { path: string; name: string }): Promise<{ saved: boolean }>;
   takeOpened(): Promise<{ files: OpenedFile[] }>;
+  clearCaptures(): Promise<void>;
   addListener(event: 'opened', fn: () => void): Promise<PluginListenerHandle>;
 }
 const PdfFiles = registerPlugin<PdfFilesPlugin>('PdfFiles');
@@ -88,4 +89,9 @@ export async function onOpenedFiles(handle: (files: File[]) => void) {
   };
   await PdfFiles.addListener('opened', take);
   await take();
+}
+
+/** מוחק את הצילומים שהמצלמה השאירה בתיקייה של האפליקציה, כדי שמסמכים לא יישארו במכשיר. */
+export async function clearCaptures() {
+  if (isNative) await PdfFiles.clearCaptures().catch(console.error);
 }
