@@ -1,10 +1,11 @@
 import '@fontsource-variable/assistant';
 import { App } from '@capacitor/app';
 import './style.css';
+import { UserError } from './errors';
 import { clearCaptures, fileName, isNative, onOpenedFiles, saveFile, shareFile } from './files';
 import { buildPdf } from './pdf/export';
 import { rasterizeText } from './pdf/marks';
-import { UserError, blankPage, decodeImage, getDoc, importCanvas, importFile, releaseAll } from './pdf/sources';
+import { blankPage, decodeImage, getDoc, importCanvas, importFile, releaseAll } from './pdf/sources';
 import { Store, duplicate, remove, rotate, shift } from './store';
 import type { PageItem } from './types';
 import { busy, h, iconButton, openDialog, toast, toolButton } from './ui/dom';
@@ -173,7 +174,7 @@ async function save(pages: readonly PageItem[], suggested: string, whole: boolea
     }
   } catch (e) {
     console.error(e);
-    toast('השמירה לא הצליחה. ייתכן שאין מספיק מקום פנוי במכשיר.');
+    toast(e instanceof UserError ? e.message : 'השמירה לא הצליחה. ייתכן שאין מספיק מקום פנוי במכשיר.');
   }
 }
 

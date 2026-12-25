@@ -1,6 +1,7 @@
 import { EncryptedPDFError, PDFDocument, ParseSpeeds } from 'pdf-lib';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+import { UserError } from '../errors';
 import { newId } from '../store';
 import type { PageItem } from '../types';
 import { drawMarks } from './marks';
@@ -17,9 +18,6 @@ interface Source {
 
 const sources = new Map<string, Source>();
 export const getDoc = (id: string) => sources.get(id)!.doc;
-
-/** שגיאה שההודעה שלה מיועדת למשתמש. */
-export class UserError extends Error {}
 
 const A4 = { width: 595.28, height: 841.89 };
 const IMAGE_MAX_SIDE = 3000;

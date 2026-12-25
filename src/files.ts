@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { UserError } from './errors';
 
 interface OpenedFile {
   path?: string;
@@ -58,13 +59,35 @@ export function fileName(input: string) {
 /** מחזיר false אם המשתמש ביטל. */
 export async function saveFile(bytes: Uint8Array, name: string) {
   if (isNative) return (await PdfFiles.saveAs({ path: await writeTemp(bytes, name), name })).saved;
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
+  const blob = new Blob([bytes as BlobPart], { type: 'application/pdf' });
+  const claude = (window as { claude?: ClaudePage }).claude;
+  if (claude?.use) return saveInClaude(claude, blob, name);
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
   return true;
+}
+
+/** כשהאפליקציה מוצגת כעמוד בתוך Claude, הורדה רגילה חסומה ויש ממשק ייעודי. */
+interface ClaudePage {
+  use(name: 'downloads'): Promise<{ save(file: { filename: string; data: Blob }): Promise<unknown> } | null>;
+}
+
+async function saveInClaude(claude: ClaudePage, data: Blob, filename: string) {
+  const downloads = await claude.use('downloads');
+  if (!downloads) throw new UserError('השמירה לא זמינה בתצוגה הזו. פתחו את העמוד בדפדפן ונסו שוב.');
+  try {
+    await downloads.save({ filename, data });
+    return true;
+  } catch (e) {
+    const code = (e as { code?: string }).code;
+    if (code === 'declined') return false;
+    if (code === 'rate_limited') throw new UserError('יש כבר בקשת שמירה פתוחה. המתינו רגע ונסו שוב.');
+    throw new UserError('השמירה לא זמינה כאן. פתחו את העמוד בדפדפן ונסו שוב.');
+  }
 }
 
 export async function shareFile(bytes: Uint8Array, name: string) {

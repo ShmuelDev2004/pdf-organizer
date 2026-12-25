@@ -16,7 +16,7 @@
   --right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --ground: #101615;
     --surface: #1b2422;
     --ink: #e5edea;
@@ -29,6 +29,23 @@
     --warning: #f0b465;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 3px 10px rgb(0 0 0 / 0.35);
   }
+}
+:root[data-theme='dark'] {
+  --ground: #101615;
+  --surface: #1b2422;
+  --ink: #e5edea;
+  --muted: #9fb0ab;
+  --line: #33403d;
+  --accent: #5cc7b4;
+  --on-accent: #08221d;
+  --accent-soft: #1e3f39;
+  --danger: #ff9488;
+  --warning: #f0b465;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 3px 10px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 * {
