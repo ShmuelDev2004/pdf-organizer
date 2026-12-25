@@ -17,6 +17,8 @@
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/share": "^9.0.3",
     "@fontsource-variable/assistant": "^5.3.1",
+    "@fontsource-variable/heebo": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438"
   },

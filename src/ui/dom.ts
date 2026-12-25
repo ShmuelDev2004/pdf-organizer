@@ -50,7 +50,7 @@ export const iconButton = (name: IconName, label: string, onclick: () => void) =
   h('button', { type: 'button', class: 'icon-button', 'aria-label': label, title: label, onclick }, icon(name));
 
 export const toolButton = (name: IconName, label: string, onclick: () => void) =>
-  h('button', { type: 'button', class: 'tool', onclick }, icon(name), h('span', {}, label));
+  h('button', { type: 'button', class: 'tool', onclick }, h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, icon(name)), h('span', {}, label));
 
 let toastTimer = 0;
 export function toast(message: string) {
@@ -64,7 +64,7 @@ export function toast(message: string) {
 /** מציג חלון ומחזיר את ערך הכפתור שנלחץ. חזרה או לחיצה על "ביטול" מחזירות מחרוזת ריקה. */
 export function openDialog(...children: Child[]) {
   const form = h('form', { method: 'dialog' }, ...children);
-  const dialog = h('dialog', {}, form);
+  const dialog = h('dialog', { class: 'metal-card' }, form);
   document.body.append(dialog);
   dialog.returnValue = '';
   dialog.showModal();
@@ -78,7 +78,11 @@ export function openDialog(...children: Child[]) {
 
 /** חוסם את המסך בזמן פעולה ארוכה. */
 export async function busy<T>(message: string, work: () => Promise<T>): Promise<T> {
-  const el = h('div', { class: 'busy', role: 'status' }, h('div', { class: 'spinner' }), h('p', {}, message));
+  const el = h(
+    'div',
+    { class: 'busy', role: 'status' },
+    h('div', { class: 'busy-card metal-card' }, h('div', { class: 'spinner' }), h('p', {}, message)),
+  );
   document.body.append(el);
   // נותן לדפדפן לצייר את ההודעה לפני שהעבודה מתחילה
   await new Promise((r) => setTimeout(r, 30));

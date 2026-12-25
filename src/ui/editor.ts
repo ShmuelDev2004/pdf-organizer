@@ -72,7 +72,7 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
     h(
       'header',
       { class: 'bar' },
-      h('button', { type: 'button', class: 'primary', onclick: close }, 'סיום'),
+      h('button', { type: 'button', class: 'primary btn-metallic-base btn-sapphire', onclick: close }, 'סיום'),
       h('h1', {}, title),
       undoButton,
     ),
@@ -131,7 +131,7 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
       ctx.clearRect(0, 0, overlay.width, overlay.height);
       viewport = unit.clone({ scale: overlay.width / unit.width });
       drawMarks(ctx, draft ? [...marks, draft] : marks, viewport);
-      ctx.strokeStyle = '#0b6b5d';
+      ctx.strokeStyle = '#2563eb';
       ctx.lineWidth = (1.5 * overlay.width) / fit.width / zoom.k;
       ctx.setLineDash([ctx.lineWidth * 4, ctx.lineWidth * 3]);
       const m = marks[active];
@@ -355,7 +355,7 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
 
   // --- טקסט ---
   async function askText(value: string) {
-    const input = h('textarea', { rows: '3', dir: 'auto', 'aria-label': 'הטקסט', autofocus: true });
+    const input = h('textarea', { class: 'input-metal', rows: '3', dir: 'auto', 'aria-label': 'הטקסט', autofocus: true });
     input.value = value;
     const answer = await openDialog(
       h('h2', {}, value ? 'עריכת טקסט' : 'הוספת טקסט'),
@@ -363,8 +363,8 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
       h(
         'div',
         { class: 'dialog-actions' },
-        h('button', { value: '' }, 'ביטול'),
-        h('button', { value: 'ok', class: 'primary' }, value ? 'עדכון' : 'הוספה'),
+        h('button', { value: '', class: 'btn-metallic-base btn-titanium' }, 'ביטול'),
+        h('button', { value: 'ok', class: 'primary btn-metallic-base btn-sapphire' }, value ? 'עדכון' : 'הוספה'),
       ),
     );
     return answer === 'ok' ? input.value.trim() : null;
@@ -396,4 +396,3 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
   refresh();
   return { close };
 }
-
