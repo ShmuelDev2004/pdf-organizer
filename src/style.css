@@ -1,5 +1,8 @@
+/* הדפדפן הפנימי הישן ביותר שנתמך הוא Chrome 74 (אנדרואיד 10 בלי עדכונים).
+   אין בו gap ב-flex, aspect-ratio, min() ו-color-mix, ולכן הרווחים בשורות הם margin. */
 :root {
   --ground: #e9edec;
+  --veil: rgb(233 237 236 / 0.88);
   --surface: #ffffff;
   --ink: #16211f;
   --muted: #55645f;
@@ -18,6 +21,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --ground: #101615;
+    --veil: rgb(16 22 21 / 0.88);
     --surface: #1b2422;
     --ink: #e5edea;
     --muted: #9fb0ab;
@@ -32,6 +36,7 @@
 }
 :root[data-theme='dark'] {
   --ground: #101615;
+  --veil: rgb(16 22 21 / 0.88);
   --surface: #1b2422;
   --ink: #e5edea;
   --muted: #9fb0ab;
@@ -67,7 +72,7 @@ body,
 body {
   background: var(--ground);
   color: var(--ink);
-  font: 400 1rem/1.5 'Assistant Variable', system-ui, sans-serif;
+  font: 400 1rem/1.5 'Assistant', system-ui, sans-serif;
   overflow: hidden;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
@@ -130,9 +135,11 @@ svg {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.75rem;
   padding: calc(var(--top) + 1.5rem) 1.5rem calc(var(--bottom) + 1.5rem);
   overflow: auto;
+}
+.welcome > * + * {
+  margin-top: 0.75rem;
 }
 .welcome h1 {
   font-size: 2.1rem;
@@ -151,10 +158,11 @@ svg {
   font-size: 1.15rem;
   min-height: 56px;
   padding: 0 2.25rem;
-  width: min(100%, 17rem);
+  width: 100%;
+  max-width: 17rem;
 }
 .welcome p + .big {
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
 }
 .stack {
   position: relative;
@@ -193,11 +201,13 @@ svg {
 .bar {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
   padding: calc(var(--top) + 6px) calc(var(--right) + 8px) 6px calc(var(--left) + 8px);
   min-height: calc(var(--top) + 60px);
   background: var(--surface);
   border-bottom: 1px solid var(--line);
+}
+.bar > * + * {
+  margin-inline-start: 0.25rem;
 }
 .bar.picked {
   background: var(--accent-soft);
@@ -234,7 +244,7 @@ svg {
 }
 .icon-button:active,
 .tool:active {
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  background: rgb(128 140 136 / 0.25);
 }
 
 .scroller {
@@ -260,23 +270,24 @@ svg {
 .pick {
   width: 100%;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  display: block;
+  text-align: center;
   border-radius: 8px;
   touch-action: pan-y;
   -webkit-touch-callout: none;
 }
 .sheet {
+  display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.42;
-  display: grid;
-  place-items: end center;
+  height: 0;
+  padding-bottom: 142%;
 }
 .sheet:empty::before {
   content: '';
+  position: absolute;
+  bottom: 0;
+  left: 4%;
   width: 92%;
   height: 96%;
   border-radius: 3px;
@@ -284,9 +295,11 @@ svg {
   opacity: 0.6;
 }
 .sheet img {
-  /* מחוץ לזרימה, כדי שדף צר וגבוה יוקטן למשבצת במקום למתוח אותה */
   position: absolute;
   bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   max-width: 100%;
   max-height: 100%;
   border-radius: 3px;
@@ -295,11 +308,16 @@ svg {
   pointer-events: none;
 }
 .sheet-error {
-  place-self: center;
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
 .number {
+  display: inline-block;
+  margin-top: 6px;
   min-width: 28px;
   padding: 0 8px;
   border-radius: 14px;
@@ -359,11 +377,13 @@ svg {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   border-radius: 10px;
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.2;
+}
+.tool svg {
+  margin-bottom: 2px;
 }
 .tool[aria-pressed='true'] {
   background: var(--accent-soft);
@@ -418,7 +438,6 @@ svg {
 .options {
   display: flex;
   align-items: center;
-  gap: 12px;
   padding: 4px calc(var(--right) + 14px) 0 calc(var(--left) + 14px);
 }
 .options input {
@@ -426,6 +445,9 @@ svg {
   min-width: 60px;
   height: 40px;
   accent-color: var(--accent);
+}
+.options > * + * {
+  margin-inline-start: 12px;
 }
 .swatches {
   display: flex;
@@ -443,11 +465,10 @@ svg {
   height: 26px;
   border-radius: 50%;
   background: var(--c);
-  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border: 1px solid var(--muted);
 }
 .swatch[aria-pressed='true']::before {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent);
 }
 
 /* סורק */
@@ -516,8 +537,10 @@ svg {
 }
 .scan-actions {
   display: flex;
-  gap: 8px;
   padding: 10px calc(var(--right) + 12px) calc(var(--bottom) + 12px) calc(var(--left) + 12px);
+}
+.scan-actions button + button {
+  margin-inline-start: 8px;
 }
 .scan-actions button {
   flex: 1;
@@ -527,9 +550,11 @@ svg {
   display: flex;
   margin: 10px 12px 0;
   padding: 3px;
-  gap: 3px;
   border-radius: 12px;
   background: var(--ground);
+}
+.segments button + button {
+  margin-inline-start: 3px;
 }
 .segments button {
   flex: 1;
@@ -545,7 +570,8 @@ svg {
 /* חלונות והודעות */
 dialog {
   margin: auto;
-  width: min(26rem, calc(100vw - 2rem));
+  width: calc(100vw - 2rem);
+  max-width: 26rem;
   max-height: calc(100% - 2rem);
   border: 0;
   border-radius: 16px;
@@ -586,13 +612,19 @@ dialog textarea {
   user-select: text;
   -webkit-user-select: text;
 }
+dialog input:focus,
+dialog textarea:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
 .dialog-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  margin: -4px;
 }
 .dialog-actions button {
+  margin: 4px;
   min-height: 48px;
   padding: 0 1.1rem;
   border-radius: 10px;
@@ -626,13 +658,13 @@ dialog textarea {
   z-index: 40;
   display: flex;
   flex-direction: column;
-  gap: 14px;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  background: var(--veil);
   font-weight: 600;
 }
 .spinner {
+  margin-bottom: 14px;
   width: 40px;
   height: 40px;
   border-radius: 50%;

@@ -1,4 +1,5 @@
-import '@fontsource-variable/assistant';
+import './compat';
+import './fonts.css';
 import { App } from '@capacitor/app';
 import './style.css';
 import { UserError } from './errors';

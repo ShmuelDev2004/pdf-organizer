@@ -53,7 +53,7 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
   let active = -1; // הטקסט שהצבע והגודל חלים עליו
 
   const unit = await viewportOf(item, 1);
-  await document.fonts.load('20px "Assistant Variable"', 'א');
+  await document.fonts.load('20px "Assistant"', 'א');
 
   // --- מבנה המסך ---
   const base = h('div', { class: 'layer' });

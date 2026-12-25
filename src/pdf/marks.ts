@@ -9,7 +9,7 @@ export interface View {
   convertToPdfPoint(x: number, y: number): number[];
 }
 
-const FONT = '"Assistant Variable", sans-serif';
+const FONT = '"Assistant", sans-serif';
 const LINE_HEIGHT = 1.3;
 const measureCtx = () => (cachedCtx ??= document.createElement('canvas').getContext('2d')!);
 let cachedCtx: CanvasRenderingContext2D | undefined;

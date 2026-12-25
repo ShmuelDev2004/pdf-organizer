@@ -1,12 +1,12 @@
 import { EncryptedPDFError, PDFDocument, ParseSpeeds } from 'pdf-lib';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
-import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
+import PdfWorker from './worker?worker';
 import { UserError } from '../errors';
 import { newId } from '../store';
 import type { PageItem } from '../types';
 import { drawMarks } from './marks';
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+pdfjs.GlobalWorkerOptions.workerPort = new PdfWorker();
 const asset = (dir: string) => new URL(`pdfjs/${dir}/`, document.baseURI).href;
 
 interface Source {
