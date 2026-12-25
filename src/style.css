@@ -7,9 +7,6 @@
 
   /* === Base Showroom Pearl & Brushed Silver Surfaces (Light Mode) === */
   --bg-canvas: #e6ecf4;
-  --bg-surface-1: #eef3fa;
-  --bg-surface-2: #f6f9fd;
-  --bg-surface-3: #dce5f2;
   --ambient-bg:
     radial-gradient(ellipse at 12% 0%, rgba(37, 99, 235, 0.14) 0%, transparent 50%),
     radial-gradient(ellipse at 88% 12%, rgba(217, 119, 6, 0.1) 0%, transparent 44%),
@@ -18,13 +15,9 @@
   /* === Rich Automotive Metallic Paint Finishes === */
   --metal-obsidian: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 244, 251, 0.96) 52%, rgba(219, 229, 242, 0.98) 100%);
   --metal-card-sapphire: linear-gradient(155deg, rgba(219, 234, 254, 0.94) 0%, rgba(239, 246, 255, 0.96) 55%, rgba(203, 224, 252, 0.98) 100%);
-  --metal-card-gold: linear-gradient(155deg, rgba(254, 243, 199, 0.92) 0%, rgba(255, 251, 235, 0.96) 55%, rgba(247, 232, 181, 0.98) 100%);
-  --metal-card-emerald: linear-gradient(155deg, rgba(209, 250, 229, 0.92) 0%, rgba(236, 253, 245, 0.96) 55%, rgba(187, 241, 217, 0.98) 100%);
   --metal-chrome: linear-gradient(135deg, #ffffff 0%, #dce6f2 22%, #9eb0c7 48%, #f3f7fc 72%, #b5c4d8 100%);
-  --metal-chrome-hover: linear-gradient(135deg, #ffffff 0%, #eef5fc 30%, #bdd0e6 60%, #ffffff 100%);
   --metal-sapphire: linear-gradient(135deg, #2563eb 0%, #1d4ed8 32%, #172e73 58%, #1d4ed8 84%, #2563eb 100%);
   --metal-gold: linear-gradient(135deg, #fef08a 0%, #eab308 32%, #ca8a04 58%, #facc15 82%, #fef9c3 100%);
-  --metal-emerald: linear-gradient(135deg, #059669 0%, #047857 38%, #065f46 65%, #047857 88%, #059669 100%);
   --metal-ruby: linear-gradient(135deg, #be123c 0%, #9f1239 35%, #881337 62%, #be123c 88%, #9f1239 100%);
   --metal-titanium: linear-gradient(135deg, #ffffff 0%, #e4ecf6 45%, #f5f8fd 75%, #cedbe9 100%);
 
@@ -40,12 +33,9 @@
   /* === Text Hierarchy === */
   --text-primary: #0a101d;
   --text-secondary: #2a3950;
-  --text-muted: #43536b;
   --text-on-bright: #070a0f;
   --text-on-sapphire: #ffffff;
   --text-chrome-grad: linear-gradient(180deg, #0b1324 0%, #1d3a70 52%, #0a101d 100%);
-  --text-gold-grad: linear-gradient(180deg, #92400e 0%, #b45309 52%, #78350f 100%);
-  --text-sapphire-grad: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 55%, #172554 100%);
 
   /* === Semantic Accents & Surfaces === */
   --accent: #1d4ed8;
@@ -81,11 +71,8 @@
   --backdrop-bg: rgba(7, 11, 20, 0.55);
   --busy-bg: rgba(230, 236, 244, 0.84);
   --skeleton-bg: linear-gradient(90deg, #d7e0ec 25%, #f1f6fc 50%, #d7e0ec 75%);
-  --range-track: linear-gradient(180deg, #b8c6da 0%, #d8e2ef 100%);
 
   /* === Badges / Status Tones === */
-  --badge-sapphire-bg: rgba(37, 99, 235, 0.12);
-  --badge-sapphire-ink: #1e40af;
   --badge-sapphire-border: rgba(37, 99, 235, 0.38);
   --badge-gold-bg: rgba(217, 119, 6, 0.14);
   --badge-gold-ink: #854d0e;
@@ -100,15 +87,12 @@
   /* === Status & Accent Glows === */
   --glow-sapphire: rgba(37, 99, 235, 0.36);
   --glow-gold: rgba(202, 138, 4, 0.34);
-  --glow-emerald: rgba(5, 150, 105, 0.3);
   --glow-ruby: rgba(190, 18, 60, 0.34);
-  --glow-chrome: rgba(148, 163, 184, 0.35);
 
   /* === Shadows & Depth === */
   --shadow-card: 0 14px 32px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 0 rgba(100, 124, 158, 0.24);
   --shadow-card-hover: 0 20px 42px -12px rgba(15, 23, 42, 0.24), 0 0 24px -8px var(--glow-sapphire), inset 0 1px 0 rgba(255, 255, 255, 1);
   --shadow-btn-gloss: 0 8px 22px -4px var(--glow-sapphire), inset 0 1px 1px rgba(255, 255, 255, 0.55);
-  --shadow-btn-chrome: 0 8px 24px -4px var(--glow-chrome), inset 0 1px 2px rgba(255, 255, 255, 0.95);
   --shadow-btn-gold: 0 8px 24px -4px var(--glow-gold), inset 0 1px 2px rgba(255, 255, 255, 0.85);
   --shadow-btn-ruby: 0 8px 22px -4px var(--glow-ruby), inset 0 1px 1px rgba(255, 255, 255, 0.45);
   --shadow-btn-titanium: 0 5px 14px -4px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -134,9 +118,6 @@
   :root:not([data-theme='light']) {
     /* === Base Showroom Obsidian & Carbon Surfaces (Dark Mode) === */
     --bg-canvas: #05070b;
-    --bg-surface-1: #0b0e15;
-    --bg-surface-2: #121722;
-    --bg-surface-3: #1b2232;
     --ambient-bg:
       radial-gradient(ellipse at 12% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 48%),
       radial-gradient(ellipse at 88% 12%, rgba(234, 179, 8, 0.12) 0%, transparent 42%),
@@ -144,8 +125,6 @@
 
     --metal-obsidian: linear-gradient(155deg, rgba(38, 46, 66, 0.88) 0%, rgba(15, 19, 29, 0.96) 50%, rgba(8, 10, 16, 0.99) 100%);
     --metal-card-sapphire: linear-gradient(155deg, rgba(29, 78, 216, 0.34) 0%, rgba(15, 23, 42, 0.94) 55%, rgba(8, 12, 24, 0.98) 100%);
-    --metal-card-gold: linear-gradient(155deg, rgba(202, 138, 4, 0.28) 0%, rgba(20, 18, 14, 0.94) 55%, rgba(10, 9, 7, 0.98) 100%);
-    --metal-card-emerald: linear-gradient(155deg, rgba(5, 150, 105, 0.28) 0%, rgba(12, 22, 20, 0.94) 55%, rgba(7, 13, 12, 0.98) 100%);
     --metal-titanium: linear-gradient(135deg, #333b4d 0%, #1b202c 45%, #272e3d 75%, #141821 100%);
 
     --gloss-clearcoat: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 32%, rgba(255, 255, 255, 0) 55%);
@@ -157,10 +136,7 @@
 
     --text-primary: #f8fafc;
     --text-secondary: #a1b0c7;
-    --text-muted: #8d9fb8;
     --text-chrome-grad: linear-gradient(180deg, #ffffff 0%, #dce6f2 50%, #94a6c2 100%);
-    --text-gold-grad: linear-gradient(180deg, #fef9c3 0%, #facc15 52%, #d97706 100%);
-    --text-sapphire-grad: linear-gradient(180deg, #e0f2fe 0%, #60a5fa 55%, #3b82f6 100%);
 
     --accent: #60a5fa;
     --accent-ink: #93c5fd;
@@ -191,10 +167,6 @@
     --backdrop-bg: rgba(2, 4, 8, 0.74);
     --busy-bg: rgba(5, 7, 11, 0.84);
     --skeleton-bg: linear-gradient(90deg, #111622 25%, #232d45 50%, #111622 75%);
-    --range-track: linear-gradient(180deg, #090c13 0%, #1e2638 100%);
-
-    --badge-sapphire-bg: rgba(37, 99, 235, 0.24);
-    --badge-sapphire-ink: #93c5fd;
     --badge-sapphire-border: rgba(96, 165, 250, 0.45);
     --badge-gold-bg: rgba(202, 138, 4, 0.24);
     --badge-gold-ink: #fde047;
@@ -208,9 +180,7 @@
 
     --glow-sapphire: rgba(59, 130, 246, 0.42);
     --glow-gold: rgba(250, 204, 21, 0.38);
-    --glow-emerald: rgba(16, 185, 129, 0.38);
     --glow-ruby: rgba(244, 63, 94, 0.42);
-    --glow-chrome: rgba(226, 238, 252, 0.42);
 
     --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.82), inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 0 rgba(0, 0, 0, 0.6);
     --shadow-card-hover: 0 22px 48px -12px rgba(0, 0, 0, 0.9), 0 0 28px -8px var(--glow-sapphire), inset 0 1px 0 rgba(255, 255, 255, 0.45);
@@ -224,9 +194,6 @@
 
 :root[data-theme='dark'] {
   --bg-canvas: #05070b;
-  --bg-surface-1: #0b0e15;
-  --bg-surface-2: #121722;
-  --bg-surface-3: #1b2232;
   --ambient-bg:
     radial-gradient(ellipse at 12% 0%, rgba(37, 99, 235, 0.22) 0%, transparent 48%),
     radial-gradient(ellipse at 88% 12%, rgba(234, 179, 8, 0.12) 0%, transparent 42%),
@@ -234,8 +201,6 @@
 
   --metal-obsidian: linear-gradient(155deg, rgba(38, 46, 66, 0.88) 0%, rgba(15, 19, 29, 0.96) 50%, rgba(8, 10, 16, 0.99) 100%);
   --metal-card-sapphire: linear-gradient(155deg, rgba(29, 78, 216, 0.34) 0%, rgba(15, 23, 42, 0.94) 55%, rgba(8, 12, 24, 0.98) 100%);
-  --metal-card-gold: linear-gradient(155deg, rgba(202, 138, 4, 0.28) 0%, rgba(20, 18, 14, 0.94) 55%, rgba(10, 9, 7, 0.98) 100%);
-  --metal-card-emerald: linear-gradient(155deg, rgba(5, 150, 105, 0.28) 0%, rgba(12, 22, 20, 0.94) 55%, rgba(7, 13, 12, 0.98) 100%);
   --metal-titanium: linear-gradient(135deg, #333b4d 0%, #1b202c 45%, #272e3d 75%, #141821 100%);
 
   --gloss-clearcoat: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 32%, rgba(255, 255, 255, 0) 55%);
@@ -247,10 +212,7 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #a1b0c7;
-  --text-muted: #8d9fb8;
   --text-chrome-grad: linear-gradient(180deg, #ffffff 0%, #dce6f2 50%, #94a6c2 100%);
-  --text-gold-grad: linear-gradient(180deg, #fef9c3 0%, #facc15 52%, #d97706 100%);
-  --text-sapphire-grad: linear-gradient(180deg, #e0f2fe 0%, #60a5fa 55%, #3b82f6 100%);
 
   --accent: #60a5fa;
   --accent-ink: #93c5fd;
@@ -281,10 +243,6 @@
   --backdrop-bg: rgba(2, 4, 8, 0.74);
   --busy-bg: rgba(5, 7, 11, 0.84);
   --skeleton-bg: linear-gradient(90deg, #111622 25%, #232d45 50%, #111622 75%);
-  --range-track: linear-gradient(180deg, #090c13 0%, #1e2638 100%);
-
-  --badge-sapphire-bg: rgba(37, 99, 235, 0.24);
-  --badge-sapphire-ink: #93c5fd;
   --badge-sapphire-border: rgba(96, 165, 250, 0.45);
   --badge-gold-bg: rgba(202, 138, 4, 0.24);
   --badge-gold-ink: #fde047;
@@ -298,9 +256,7 @@
 
   --glow-sapphire: rgba(59, 130, 246, 0.42);
   --glow-gold: rgba(250, 204, 21, 0.38);
-  --glow-emerald: rgba(16, 185, 129, 0.38);
   --glow-ruby: rgba(244, 63, 94, 0.42);
-  --glow-chrome: rgba(226, 238, 252, 0.42);
 
   --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.82), inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 0 rgba(0, 0, 0, 0.6);
   --shadow-card-hover: 0 22px 48px -12px rgba(0, 0, 0, 0.9), 0 0 28px -8px var(--glow-sapphire), inset 0 1px 0 rgba(255, 255, 255, 0.45);
@@ -406,19 +362,6 @@ svg {
   position: relative;
   z-index: 2;
 }
-.metal-card-sapphire {
-  background: var(--metal-card-sapphire);
-  border-color: var(--badge-sapphire-border);
-}
-.metal-card-gold {
-  background: var(--metal-card-gold);
-  border-color: var(--badge-gold-border);
-}
-.metal-card-emerald {
-  background: var(--metal-card-emerald);
-  border-color: var(--badge-emerald-border);
-}
-
 .btn-metallic-base,
 .primary,
 .secondary,
@@ -457,17 +400,23 @@ svg {
   transition: inset-inline-start 620ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
-.btn-metallic-base:not(:disabled):hover,
-.primary:not(:disabled):hover,
-.secondary:not(:disabled):hover,
-.dialog-actions button:not(:disabled):hover {
-  transform: translateY(-1.5px);
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .btn-metallic-base:not(:disabled):hover,
+  .primary:not(:disabled):hover,
+  .secondary:not(:disabled):hover,
+  .dialog-actions button:not(:disabled):hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.06);
+  }
 }
-.btn-metallic-base:not(:disabled):hover::after,
-.primary:not(:disabled):hover::after,
-.secondary:not(:disabled):hover::after,
-.dialog-actions button:not(:disabled):hover::after,
+@media (hover: hover) {
+  .btn-metallic-base:not(:disabled):hover::after,
+  .primary:not(:disabled):hover::after,
+  .secondary:not(:disabled):hover::after,
+  .dialog-actions button:not(:disabled):hover::after {
+    inset-inline-start: 145%;
+  }
+}
 .btn-metallic-base:not(:disabled):focus-visible::after,
 .primary:not(:disabled):focus-visible::after,
 .secondary:not(:disabled):focus-visible::after {
@@ -489,20 +438,6 @@ svg {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-.btn-chrome {
-  background: var(--metal-chrome);
-  color: var(--text-on-bright);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-btn-chrome);
-}
-
-.btn-gold {
-  background: var(--metal-gold);
-  color: var(--text-on-bright);
-  border: 1px solid rgba(254, 249, 195, 0.85);
-  box-shadow: var(--shadow-btn-gold);
-}
-
 .btn-titanium,
 .secondary,
 .dialog-actions button:not(.primary):not(.danger) {
@@ -512,8 +447,6 @@ svg {
   border-block-start-color: var(--border-specular-top);
   box-shadow: var(--shadow-btn-titanium);
 }
-
-.btn-ruby,
 .dialog-actions button.danger {
   background: var(--metal-ruby);
   color: var(--text-on-sapphire);
@@ -528,19 +461,6 @@ svg {
   background-clip: text;
   color: transparent;
 }
-.text-gold {
-  background: var(--text-gold-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.text-sapphire {
-  background: var(--text-sapphire-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .input-metal {
   width: 100%;
   min-height: 48px;
@@ -559,16 +479,6 @@ svg {
   box-shadow: var(--shadow-recessed), 0 0 0 3px var(--accent-soft);
 }
 
-.badge-sapphire {
-  background: var(--badge-sapphire-bg);
-  color: var(--badge-sapphire-ink);
-  border: 1px solid var(--badge-sapphire-border);
-}
-.badge-gold {
-  background: var(--badge-gold-bg);
-  color: var(--badge-gold-ink);
-  border: 1px solid var(--badge-gold-border);
-}
 .badge-emerald {
   background: var(--badge-emerald-bg);
   color: var(--badge-emerald-ink);
@@ -588,13 +498,6 @@ svg {
     background-position: 200% 0;
   }
 }
-.skeleton-metal {
-  background: var(--skeleton-bg);
-  background-size: 200% 100%;
-  animation: metal-shimmer 1.5s infinite linear;
-  border-radius: var(--radius-sm);
-}
-
 /* === מסך הפתיחה === */
 .welcome {
   height: 100%;
@@ -726,7 +629,8 @@ svg {
 }
 .bar h1 bdi {
   display: block;
-  text-align: start;
+  /* שם קובץ באנגלית נשאר צמוד לימין */
+  text-align: right;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -761,9 +665,11 @@ svg {
     box-shadow var(--transition-fast),
     background var(--transition-fast);
 }
-.icon-button:not(:disabled):hover {
-  border-color: var(--badge-sapphire-border);
-  box-shadow: 0 0 14px -4px var(--glow-sapphire);
+@media (hover: hover) {
+  .icon-button:not(:disabled):hover {
+    border-color: var(--badge-sapphire-border);
+    box-shadow: 0 0 14px -4px var(--glow-sapphire);
+  }
 }
 .icon-button:not(:disabled):active {
   transform: scale(0.95);
@@ -792,7 +698,7 @@ svg {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
   gap: 16px 12px;
 }
 .card {
@@ -811,10 +717,17 @@ svg {
   touch-action: pan-y;
   -webkit-touch-callout: none;
 }
-.pick.metal-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--badge-sapphire-border);
-  box-shadow: var(--shadow-card-hover);
+.pick.metal-card {
+  /* טשטוש רקע לכל דף מאט גלילה בקבצים ארוכים, והרקע כאן אחיד ממילא */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+@media (hover: hover) {
+  .pick.metal-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--badge-sapphire-border);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 .selected .pick.metal-card {
   background: var(--metal-card-sapphire);
@@ -973,12 +886,16 @@ svg {
   width: 1.2rem;
   height: 1.2rem;
 }
-.tool:not(:disabled):hover {
-  color: var(--text-primary);
+@media (hover: hover) {
+  .tool:not(:disabled):hover {
+    color: var(--text-primary);
+  }
 }
-.tool:not(:disabled):hover .tool-icon {
-  border-color: var(--badge-sapphire-border);
-  box-shadow: 0 0 14px -3px var(--glow-sapphire);
+@media (hover: hover) {
+  .tool:not(:disabled):hover .tool-icon {
+    border-color: var(--badge-sapphire-border);
+    box-shadow: 0 0 14px -3px var(--glow-sapphire);
+  }
 }
 .tool:not(:disabled):active {
   transform: scale(0.96);
@@ -1003,10 +920,12 @@ svg {
   color: var(--tool-danger-ink);
   border-color: var(--badge-ruby-border);
 }
-.tool-danger:not(:disabled):hover .tool-icon {
-  background: var(--tool-danger-bg);
-  border-color: var(--badge-ruby-border);
-  box-shadow: 0 0 14px -3px var(--glow-ruby);
+@media (hover: hover) {
+  .tool-danger:not(:disabled):hover .tool-icon {
+    background: var(--tool-danger-bg);
+    border-color: var(--badge-ruby-border);
+    box-shadow: 0 0 14px -3px var(--glow-ruby);
+  }
 }
 
 /* === עורך הדף === */
@@ -1248,6 +1167,9 @@ dialog form {
   gap: 1rem;
   max-height: calc(100dvh - 5rem);
   overflow-y: auto;
+  /* מקום למסגרת המיקוד, שנחתכת בקצה של אזור נגלל */
+  margin: -6px;
+  padding: 6px;
 }
 .note {
   color: var(--text-secondary);
@@ -1388,7 +1310,6 @@ dialog textarea:focus {
   .primary::after,
   .secondary::after,
   .dialog-actions button::after,
-  .skeleton-metal,
   .sheet:empty::before {
     animation: none;
     transition: none;

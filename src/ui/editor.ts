@@ -129,6 +129,7 @@ export async function openEditor(item: PageItem, title: string, onDone: (marks: 
     frame = requestAnimationFrame(() => {
       const ctx = overlay.getContext('2d')!;
       ctx.clearRect(0, 0, overlay.width, overlay.height);
+      ctx.setLineDash([]); // הקיווקוו של הסימונים נשאר מהציור הקודם
       viewport = unit.clone({ scale: overlay.width / unit.width });
       drawMarks(ctx, draft ? [...marks, draft] : marks, viewport);
       ctx.strokeStyle = '#2563eb';
