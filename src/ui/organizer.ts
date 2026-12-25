@@ -53,7 +53,7 @@ export function createGrid(store: Store) {
         if (card.item !== item) queue.add(id);
       } catch {
         card.rendered = item;
-        holder.replaceChildren(h('p', { class: 'sheet-error badge-ruby' }, 'אין תצוגה לדף הזה'));
+        holder.replaceChildren(h('p', { class: 'sheet-error' }, 'אין תצוגה לדף הזה'));
       }
     }
     working = false;
@@ -65,7 +65,7 @@ export function createGrid(store: Store) {
       { class: 'card', role: 'listitem', 'data-id': item.id },
       h(
         'button',
-        { type: 'button', class: 'pick metal-card', onclick: () => !justDragged && store.toggle(item.id) },
+        { type: 'button', class: 'pick', onclick: () => !justDragged && store.toggle(item.id) },
         h('span', { class: 'sheet' }),
         h('span', { class: 'number' }),
       ),

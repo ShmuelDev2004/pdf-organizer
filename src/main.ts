@@ -1,6 +1,4 @@
 import '@fontsource-variable/assistant';
-import '@fontsource-variable/heebo';
-import '@fontsource-variable/space-grotesk';
 import { App } from '@capacitor/app';
 import './style.css';
 import { UserError } from './errors';
@@ -210,7 +208,7 @@ const normalBar = h(
   heading,
   undoButton,
   redoButton,
-  h('button', { type: 'button', class: 'primary btn-metallic-base btn-sapphire', onclick: () => void save(store.pages, docName, true) }, 'שמירה'),
+  h('button', { type: 'button', class: 'primary', onclick: () => void save(store.pages, docName, true) }, 'שמירה'),
 );
 const pickedCount = h('h1');
 const pickedBar = h(
@@ -223,8 +221,6 @@ const pickedBar = h(
   iconButton('undo', 'ביטול הפעולה האחרונה', () => store.undo()),
 );
 const editButton = toolButton('edit', 'עריכה', () => void edit());
-const deleteButton = toolButton('trash', 'מחיקה', removeSelected);
-deleteButton.classList.add('tool-danger');
 const pickedTools = h(
   'footer',
   { class: 'tools' },
@@ -232,7 +228,7 @@ const pickedTools = h(
   toolButton('rotate', 'סיבוב', apply(rotate)),
   toolButton('copy', 'שכפול', apply(duplicate)),
   toolButton('extract', 'חילוץ', () => void save(store.selectedPages, `${docName} - חלק`, false)),
-  deleteButton,
+  toolButton('trash', 'מחיקה', removeSelected),
 );
 const normalTools = h(
   'footer',
@@ -250,16 +246,12 @@ const workspace = h('div', { class: 'workspace' }, normalBar, pickedBar, grid, n
 const welcome = h(
   'main',
   { class: 'welcome' },
-  h(
-    'div',
-    { class: 'welcome-card metal-card' },
-    h('div', { class: 'stack', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
-    h('h1', { class: 'text-chrome' }, 'מסדר PDF'),
-    h('p', {}, 'סריקה, סידור ועריכה של קובצי PDF.'),
-    h('button', { type: 'button', class: 'primary big btn-metallic-base btn-sapphire', onclick: pick }, 'בחירת קבצים'),
-    h('button', { type: 'button', class: 'secondary big btn-metallic-base btn-titanium', onclick: () => camera.click() }, 'סריקת מסמך'),
-    h('p', { class: 'private badge-emerald' }, 'הקבצים נשארים בטלפון ולא נשלחים לשום מקום.'),
-  ),
+  h('div', { class: 'stack', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+  h('h1', {}, 'מסדר PDF'),
+  h('p', {}, 'סריקה, סידור ועריכה של קובצי PDF.'),
+  h('button', { type: 'button', class: 'primary big', onclick: pick }, 'בחירת קבצים'),
+  h('button', { type: 'button', class: 'secondary big', onclick: () => camera.click() }, 'סריקת מסמך'),
+  h('p', { class: 'private' }, 'הקבצים נשארים בטלפון ולא נשלחים לשום מקום.'),
 );
 
 document.getElementById('app')!.append(picker, camera, welcome, workspace);

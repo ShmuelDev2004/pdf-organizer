@@ -147,13 +147,13 @@ export function openScanner(photo: HTMLCanvasElement, events: Events): Scanner {
     const ctx = loupe.getContext('2d')!;
     const size = loupe.width;
     const span = LOUPE / (scale * LOUPE_ZOOM);
-    ctx.fillStyle = '#05070b';
+    ctx.fillStyle = '#222';
     ctx.fillRect(0, 0, size, size);
     ctx.save();
     ctx.scale(size / span, size / span);
     ctx.translate(span / 2 - x, span / 2 - y);
     ctx.drawImage(photo, 0, 0);
-    ctx.strokeStyle = '#60a5fa';
+    ctx.strokeStyle = '#5cc7b4';
     ctx.lineWidth = (3 * span) / LOUPE;
     ctx.beginPath();
     quad.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p)));
@@ -183,8 +183,8 @@ export function openScanner(photo: HTMLCanvasElement, events: Events): Scanner {
         h(
           'div',
           { class: 'scan-actions' },
-          h('button', { type: 'button', class: 'secondary btn-metallic-base btn-titanium', onclick: () => events.onRetake() }, 'צילום מחדש'),
-          h('button', { type: 'button', class: 'primary btn-metallic-base btn-sapphire', onclick: () => void straighten() }, 'המשך'),
+          h('button', { type: 'button', class: 'secondary', onclick: () => events.onRetake() }, 'צילום מחדש'),
+          h('button', { type: 'button', class: 'primary', onclick: () => void straighten() }, 'המשך'),
         ),
       ),
     );
@@ -242,8 +242,8 @@ export function openScanner(photo: HTMLCanvasElement, events: Events): Scanner {
         h(
           'div',
           { class: 'scan-actions' },
-          h('button', { type: 'button', class: 'secondary btn-metallic-base btn-titanium', onclick: () => finish(true) }, 'דף נוסף'),
-          h('button', { type: 'button', class: 'primary btn-metallic-base btn-sapphire', onclick: () => finish(false) }, 'סיום'),
+          h('button', { type: 'button', class: 'secondary', onclick: () => finish(true) }, 'דף נוסף'),
+          h('button', { type: 'button', class: 'primary', onclick: () => finish(false) }, 'סיום'),
         ),
       ),
     );
